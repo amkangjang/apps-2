@@ -1,21 +1,17 @@
 /**
  * 학생상담: 학생이 보낸 상담 신청을 구글 스프레드시트에 저장합니다.
- * 처음 한 번 setup 함수를 실행하면 내 드라이브에 '학생상담' 파일이 만들어집니다.
+ * '학생상담' 스프레드시트에서 확장 프로그램 > Apps Script를 열어 붙여넣고,
+ * 처음 한 번 setup 함수를 실행하세요.
  */
 const FILE_NAME = '학생상담';
 const SHEET_NAME = '상담신청';
 const TIME_ZONE = 'Asia/Seoul';
 const HEADERS = ['신청 시각', '학년', '반', '번호', '이름', '희망 날짜', '희망 시간', '상담 내용'];
 
-/** 편집기에서 직접 실행하세요. 이미 파일이 있으면 새로 만들지 않습니다. */
+/** 편집기에서 직접 실행하세요. 이 코드가 들어 있는 스프레드시트를 저장할 곳으로 정합니다. */
 function setup() {
-  const id = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
-  let book = null;
-  if (id) {
-    try { book = SpreadsheetApp.openById(id); } catch (e) { book = null; }
-  }
-  if (!book) book = createBook_();
-  console.log('학생상담 파일 주소: ' + book.getUrl());
+  const book = connectBook_();
+  console.log('연결된 스프레드시트: ' + book.getName() + ' ' + book.getUrl());
 }
 
 /** 배포 주소를 브라우저에서 열면 연결 상태를 볼 수 있습니다. 신청 내용은 보여 주지 않습니다. */
@@ -95,16 +91,27 @@ function asText_(s) {
 
 function getSheet_() {
   const id = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
-  const book = id ? SpreadsheetApp.openById(id) : createBook_();
+  const book = id ? SpreadsheetApp.openById(id) : connectBook_();
   return book.getSheetByName(SHEET_NAME) || prepareSheet_(book.insertSheet(SHEET_NAME));
 }
 
-function createBook_() {
-  const book = SpreadsheetApp.create(FILE_NAME);
+/** 스프레드시트 안에서 연 코드가 아니면 '학생상담' 파일을 새로 만들어 연결합니다. */
+function connectBook_() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('SPREADSHEET_ID');
+  let book = SpreadsheetApp.getActiveSpreadsheet();
+  if (!book && id) {
+    try { book = SpreadsheetApp.openById(id); } catch (e) { book = null; }
+  }
+  if (!book) {
+    book = SpreadsheetApp.create(FILE_NAME);
+    book.getSheets()[0].setName(SHEET_NAME);
+  }
   book.setSpreadsheetLocale('ko_KR');
   book.setSpreadsheetTimeZone(TIME_ZONE);
-  prepareSheet_(book.getSheets()[0].setName(SHEET_NAME));
-  PropertiesService.getScriptProperties().setProperty('SPREADSHEET_ID', book.getId());
+  const sheet = book.getSheetByName(SHEET_NAME) || book.insertSheet(SHEET_NAME);
+  if (sheet.getLastRow() <= 1) prepareSheet_(sheet); // 신청이 쌓인 시트는 건드리지 않습니다.
+  props.setProperty('SPREADSHEET_ID', book.getId());
   return book;
 }
 
