@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F6AE6C">
+<meta name="robots" content="noindex">
+<title>학생 상담 신청</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23F6AE6C'/%3E%3Cpath d='M7 12h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM21 14h2a3 3 0 0 1 0 7h-2' fill='%23fff' stroke='%23244239' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <section class="room" id="room">
+    <h1>이야기할 자리,<br>비워 둘게요</h1>
+    <svg class="scene" viewBox="0 0 480 400" aria-hidden="true" focusable="false">
+      <path class="glow" d="M196 112 L284 112 L440 352 L40 352Z" fill="#FFF0BF"/>
+      <ellipse cx="240" cy="356" rx="226" ry="30" fill="#DB7F4B"/>
+      <path d="M240 4V62M216 4h48" stroke="#244239" stroke-width="5" stroke-linecap="round"/>
+      <path d="M240 58c34 0 58 22 62 54H178c4-32 28-54 62-54Z" fill="#244239"/>
+      <ellipse class="bulb" cx="240" cy="113" rx="26" ry="11" fill="#FFF6D8"/>
+      <g>
+        <path d="M62 340v18M150 340v18" stroke="#244239" stroke-width="9" stroke-linecap="round"/>
+        <path d="M42 214c0-26 16-40 36-40s34 14 34 40v76H42Z" fill="#C9432B"/>
+        <rect x="46" y="274" width="126" height="40" rx="18" fill="#E7674A"/>
+        <path d="M34 270c0-13 9-21 20-21s20 8 20 21v30h84c10 0 16 8 16 18v8c0 12-8 20-20 20H58c-14 0-24-10-24-24Z" fill="#C9432B"/>
+      </g>
+      <g transform="translate(480 0) scale(-1 1)">
+        <path d="M62 340v18M150 340v18" stroke="#244239" stroke-width="9" stroke-linecap="round"/>
+        <path d="M42 214c0-26 16-40 36-40s34 14 34 40v76H42Z" fill="#2F6B5A"/>
+        <rect x="46" y="274" width="126" height="40" rx="18" fill="#4C8F7A"/>
+        <path d="M34 270c0-13 9-21 20-21s20 8 20 21v30h84c10 0 16 8 16 18v8c0 12-8 20-20 20H58c-14 0-24-10-24-24Z" fill="#2F6B5A"/>
+      </g>
+      <path d="M240 286v74M214 364h52" stroke="#244239" stroke-width="9" stroke-linecap="round"/>
+      <rect x="184" y="276" width="112" height="13" rx="6.5" fill="#244239"/>
+      <g fill="#FFFDF8" stroke="#244239" stroke-width="4" stroke-linejoin="round">
+        <path d="M204 252h-6a7 7 0 0 0 0 14h7M276 252h6a7 7 0 0 1 0 14h-7" fill="none"/>
+        <path d="M203 246h28v18a11 11 0 0 1-11 11h-6a11 11 0 0 1-11-11ZM249 246h28v18a11 11 0 0 1-11 11h-6a11 11 0 0 1-11-11Z"/>
+      </g>
+      <path class="steam" d="M217 236q-7-9 0-17t0-17M263 236q7-9 0-17t0-17" fill="none" stroke="#244239" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <p class="say" id="say" aria-live="polite">만나고 싶은 날짜와 시간을 골라 주세요.</p>
+  </section>
+
+  <section class="sheet">
+    <p class="notice" id="notice" hidden>아직 선생님의 스프레드시트와 연결되지 않았어요. config.js에 웹 앱 주소를 넣어 주세요.</p>
+
+    <form id="form" novalidate autocomplete="off">
+      <div class="who">
+        <fieldset data-field="grade">
+          <legend>학년</legend>
+          <div class="chips" id="grades"></div>
+          <p class="err" id="err-grade" hidden>학년을 골라 주세요.</p>
+        </fieldset>
+        <fieldset data-field="classNo">
+          <legend>반</legend>
+          <div class="chips" id="classes"></div>
+          <p class="err" id="err-classNo" hidden>반을 골라 주세요.</p>
+        </fieldset>
+        <div data-field="number">
+          <label for="number">번호</label>
+          <select id="number" name="number" aria-describedby="err-number"><option value="">선택</option></select>
+          <p class="err" id="err-number" hidden>번호를 골라 주세요.</p>
+        </div>
+        <div data-field="name">
+          <label for="name">이름</label>
+          <input id="name" name="name" type="text" maxlength="20" spellcheck="false" aria-describedby="err-name">
+          <p class="err" id="err-name" hidden>이름을 적어 주세요.</p>
+        </div>
+      </div>
+
+      <div class="when">
+        <fieldset data-field="date">
+          <legend>상담 희망 날짜</legend>
+          <div class="week" aria-hidden="true"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span></div>
+          <div class="days" id="days"></div>
+          <p class="err" id="err-date" hidden>날짜를 골라 주세요.</p>
+        </fieldset>
+        <fieldset data-field="period">
+          <legend>상담 희망 시간</legend>
+          <div class="periods" id="periods"></div>
+          <p class="err" id="err-period" hidden>시간을 골라 주세요.</p>
+        </fieldset>
+      </div>
+
+      <div data-field="content">
+        <label for="content">상담하고 싶은 내용</label>
+        <textarea id="content" name="content" rows="5" maxlength="1000" placeholder="공부, 진로, 친구, 가족, 무엇이든 괜찮아요. 한 줄만 적어도 돼요." aria-describedby="err-content privacy"></textarea>
+        <p class="err" id="err-content" hidden>어떤 이야기를 하고 싶은지 짧게라도 적어 주세요.</p>
+      </div>
+
+      <p class="privacy" id="privacy">적은 내용은 선생님의 스프레드시트에 저장돼요.</p>
+      <p class="fail" id="fail" role="alert" hidden></p>
+      <button class="send" id="send" type="submit">상담 신청하기</button>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <h2 id="doneTitle" tabindex="-1">상담을 신청했어요</h2>
+      <p><strong id="doneWhen"></strong><br>아직 확정된 시간은 아니에요. 선생님이 확인한 뒤 알려 줄 거예요.</p>
+      <div class="help">
+        <p>선생님이 바로 확인하지 못할 수도 있어요. 지금 많이 힘들다면 가까운 선생님께 직접 말하거나 전화해 주세요. 24시간 열려 있어요.</p>
+        <ul>
+          <li><a href="tel:1388">1388</a> 청소년상담전화</li>
+          <li><a href="tel:109">109</a> 자살예방 상담전화</li>
+        </ul>
+      </div>
+      <button class="send" id="again" type="button">처음 화면으로</button>
+    </div>
+  </section>
+</main>
+<noscript>이 페이지를 쓰려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
